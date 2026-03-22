@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="6dp"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- 이름 + 편집 + 삭제 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#1C1C1E" />
+
+            <ImageButton
+                android:id="@+id/btnEdit"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@android:drawable/ic_menu_edit"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:tint="#1A73E8"
+                android:contentDescription="편집" />
+
+            <ImageButton
+                android:id="@+id/btnDelete"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:tint="#C7C7CC"
+                android:contentDescription="삭제" />
+
+        </LinearLayout>
+
+        <!-- 전송 수단 칩들 -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupMethods"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:chipSpacingVertical="4dp"
+            app:chipSpacingHorizontal="4dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- 구분선 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#F2F2F7"
+            android:layout_marginBottom="12dp" />
+
+        <!-- 자동 전송 토글 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="예약 전송 알림"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#1C1C1E" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchAutoItem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <!-- 자동 전송 시각 칩들 -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupHours"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:chipSpacingVertical="4dp"
+            app:chipSpacingHorizontal="4dp" />
+
+        <!-- 자동 전송 꺼짐 안내 -->
+        <TextView
+            android:id="@+id/tvAutoOff"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="예약 전송 알림 꺼짐"
+            android:textSize="12sp"
+            android:textColor="#AEAEB2"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
