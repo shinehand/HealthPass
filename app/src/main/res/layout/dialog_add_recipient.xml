@@ -129,6 +129,15 @@
 
             </LinearLayout>
 
+            <TextView
+                android:id="@+id/tvSelectedContactInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="#4B5563"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
         </LinearLayout>
 
         <!-- 구분선 -->

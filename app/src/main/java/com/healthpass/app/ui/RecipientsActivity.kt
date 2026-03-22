@@ -47,6 +47,7 @@ class RecipientsActivity : AppCompatActivity() {
     private lateinit var adapter: RecipientAdapter
     private var pendingContactField: com.google.android.material.textfield.TextInputEditText? = null
     private var pendingNameField: com.google.android.material.textfield.TextInputEditText? = null
+    private var pendingContactInfoView: TextView? = null
     private val smsPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (!granted) {
@@ -81,6 +82,14 @@ class RecipientsActivity : AppCompatActivity() {
                     pendingContactField?.setText(number)
                     if (pendingNameField?.text.isNullOrBlank() && displayName.isNotBlank()) {
                         pendingNameField?.setText(displayName)
+                    }
+                    pendingContactInfoView?.apply {
+                        text = if (displayName.isNotBlank()) {
+                            "선택된 연락처: $displayName · $number"
+                        } else {
+                            "선택된 번호: $number"
+                        }
+                        visibility = View.VISIBLE
                     }
                 }
             }
@@ -195,6 +204,7 @@ class RecipientsActivity : AppCompatActivity() {
         val chipMethods = view.findViewById<ChipGroup>(R.id.chipGroupMethods)
         val btnPickContact = view.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnPickContact)
         val btnAddMethod = view.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnAddMethod)
+        val tvSelectedContactInfo = view.findViewById<TextView>(R.id.tvSelectedContactInfo)
         val switchAuto = view.findViewById<SwitchCompat>(R.id.switchAuto)
         val layoutAutoTimes = view.findViewById<View>(R.id.layoutAutoTimes)
         val chipGroupTimes = view.findViewById<ChipGroup>(R.id.chipGroupTimes)
@@ -229,6 +239,7 @@ class RecipientsActivity : AppCompatActivity() {
         btnPickContact.setOnClickListener {
             pendingContactField = etContact
             pendingNameField = etName
+            pendingContactInfoView = tvSelectedContactInfo
             openContactPicker()
         }
 
@@ -451,6 +462,7 @@ class RecipientsActivity : AppCompatActivity() {
     private fun clearPendingContactTargets() {
         pendingContactField = null
         pendingNameField = null
+        pendingContactInfoView = null
     }
 
     private fun updateContactPickerState(
@@ -491,15 +503,17 @@ class RecipientAdapter(
 
     inner class VH(v: View) : RecyclerView.ViewHolder(v) {
         private val tvName: TextView = v.findViewById(R.id.tvName)
+        private val tvPrimaryContact: TextView = v.findViewById(R.id.tvPrimaryContact)
         private val chipMethods: ChipGroup = v.findViewById(R.id.chipGroupMethods)
         private val chipHours: ChipGroup = v.findViewById(R.id.chipGroupHours)
         private val tvAutoOff: TextView = v.findViewById(R.id.tvAutoOff)
         private val switchAuto: SwitchCompat = v.findViewById(R.id.switchAutoItem)
-        private val btnEdit: ImageButton = v.findViewById(R.id.btnEdit)
-        private val btnDelete: ImageButton = v.findViewById(R.id.btnDelete)
+        private val btnEdit: View = v.findViewById(R.id.btnEdit)
+        private val btnDelete: View = v.findViewById(R.id.btnDelete)
 
         fun bind(r: Recipient) {
             tvName.text = r.name
+            tvPrimaryContact.text = r.sendMethods.firstOrNull()?.contact ?: "전화번호 없음"
             btnEdit.setOnClickListener { onEdit(r) }
             btnDelete.setOnClickListener { onDelete(r) }
 
@@ -507,7 +521,7 @@ class RecipientAdapter(
             chipMethods.removeAllViews()
             r.sendMethods.forEach { m ->
                 val chip = Chip(itemView.context).apply {
-                    text = "${m.type.icon()} ${m.type.label()}"
+                    text = "${m.type.icon()} ${m.contact}"
                     isClickable = false
                     chipBackgroundColor = ColorStateList.valueOf(Color.parseColor("#F2F4F7"))
                     setTextColor(Color.parseColor("#374151"))
